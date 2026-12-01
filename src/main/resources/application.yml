@@ -16,7 +16,7 @@ spring:
         - id: core-service
           uri: ${SERVICES_CORE_URL:http://localhost:8182}
           predicates:
-            - Path=/projects/**, /applications/**, /reviews/**, /contracts/**, /bids/**, /jobs/**
+            - Path=/projects/**, /applications/**, /reviews/**, /contracts/**, /bids/**, /jobs/**, /reports/**
           filters:
             - name: Retry
               args:
@@ -79,7 +79,7 @@ spring:
         - id: administration-service
           uri: ${SERVICES_ADMINISTRATION_URL:http://localhost:8185}
           predicates:
-            - Path=/admin/**, /audit-logs/**, /reports/**
+            - Path=/admin/**, /audit-logs/**
           filters:
             - name: Retry
               args:
@@ -232,4 +232,3 @@ app:
     admin-restricted-paths:
       - /admin/**
       - /audit-logs/**
-      - /reports/**
