@@ -27,8 +27,7 @@ public class SecurityProperties {
 
     private List<String> adminRestrictedPaths = new ArrayList<>(List.of(
             "/admin/**",
-            "/audit-logs/**",
-            "/reports/**"
+            "/audit-logs/**"
     ));
 
     public List<String> getWhitelistedPaths() {
