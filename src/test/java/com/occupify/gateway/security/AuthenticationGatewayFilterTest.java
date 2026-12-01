@@ -258,7 +258,7 @@ class AuthenticationGatewayFilterTest {
     void shouldRejectNonAdminForAuditLogsAndReportsEndpointsWith403() {
         String token = createTestToken("user@occupify.com", "123", "USER");
 
-        for (String restrictedPath : List.of("/audit-logs/recent", "/reports/monthly")) {
+        for (String restrictedPath : List.of("/audit-logs/recent", "/admin/reports")) {
             MockServerHttpRequest request = MockServerHttpRequest.get(restrictedPath)
                     .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                     .build();
