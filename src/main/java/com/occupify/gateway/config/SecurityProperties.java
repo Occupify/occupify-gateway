@@ -22,7 +22,8 @@ public class SecurityProperties {
             "/docs/**",
             "/docs",
             "/fallback/**",
-            "/ai/cv-improvement/download/**"
+            "/ai/cv-improvement/download/**",
+            "/payments/sepay/ipn"
     ));
 
     private List<String> adminRestrictedPaths = new ArrayList<>(List.of(

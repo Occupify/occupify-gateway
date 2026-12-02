@@ -229,6 +229,7 @@ app:
       - /ai/cv-improvement/download/**
       - /user/institutions
       - /users/institutions
+      - /payments/sepay/ipn
     admin-restricted-paths:
       - /admin/**
       - /audit-logs/**
