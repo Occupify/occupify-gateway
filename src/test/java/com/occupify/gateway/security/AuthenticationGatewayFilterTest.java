@@ -315,4 +315,30 @@ class AuthenticationGatewayFilterTest {
         assertFalse(chainCalled.get(), "Path traversal to protected route must NOT bypass auth filter");
         assertEquals(HttpStatus.UNAUTHORIZED, exchange.getResponse().getStatusCode());
     }
+
+    @Test
+    void shouldAllowSePayIpnWithApiKeyAndStripSpoofedIdentityHeaders() {
+        MockServerHttpRequest request = MockServerHttpRequest.post("/payments/sepay/ipn")
+                .header(HttpHeaders.AUTHORIZATION, "Apikey test-sepay-ipn-key")
+                .header(AuthenticationGatewayFilter.HEADER_USER_ID, "spoofed-user-id")
+                .header(AuthenticationGatewayFilter.HEADER_USER_ROLE, "ADMIN")
+                .build();
+        MockServerWebExchange exchange = MockServerWebExchange.from(request);
+
+        AtomicBoolean chainCalled = new AtomicBoolean(false);
+        AtomicReference<HttpHeaders> forwardedHeaders = new AtomicReference<>();
+        GatewayFilterChain chain = ex -> {
+            chainCalled.set(true);
+            forwardedHeaders.set(ex.getRequest().getHeaders());
+            return Mono.empty();
+        };
+
+        filter.filter(exchange, chain).block();
+
+        assertTrue(chainCalled.get(), "Whitelisted /payments/sepay/ipn endpoint should bypass JWT auth filter");
+        assertNotEquals(HttpStatus.UNAUTHORIZED, exchange.getResponse().getStatusCode());
+        assertEquals("Apikey test-sepay-ipn-key", forwardedHeaders.get().getFirst(HttpHeaders.AUTHORIZATION));
+        assertNull(forwardedHeaders.get().getFirst(AuthenticationGatewayFilter.HEADER_USER_ID));
+        assertNull(forwardedHeaders.get().getFirst(AuthenticationGatewayFilter.HEADER_USER_ROLE));
+    }
 }
