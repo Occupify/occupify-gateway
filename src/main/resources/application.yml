@@ -129,6 +129,12 @@ spring:
           predicates:
             - Path=/ai/**
 
+        # Job Finder Service (SE363) - hosted on oracle_1 behind Nginx (:80)
+        - id: job-finder-service
+          uri: ${SERVICES_JOB_FINDER_URL:http://168.107.89.127}
+          predicates:
+            - Path=/api/jobs/**
+
       globalcors:
         cors-configurations:
           '[/**]':
